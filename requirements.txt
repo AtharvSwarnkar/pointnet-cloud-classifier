@@ -1,0 +1,6 @@
+numpy==2.4.6
+h5py==3.16.0
+torch==2.7.1
+streamlit==1.68.0
+plotly==7.2.0
+plyfile==1.1.5

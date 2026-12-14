@@ -1,0 +1,270 @@
+{
+  "dataset": "ModelNet40, PointNet HDF5 edition",
+  "source": "https://huggingface.co/datasets/Msun/modelnet40/blob/main/modelnet40_ply_hdf5_2048.zip",
+  "archive_bytes": 435335111,
+  "sha256": "f01b8189281fae5790e39deb9f3eca86e446b771bdc665c6ad05f28d039b20e7",
+  "classes": [
+    "airplane",
+    "bathtub",
+    "bed",
+    "bench",
+    "bookshelf",
+    "bottle",
+    "bowl",
+    "car",
+    "chair",
+    "cone",
+    "cup",
+    "curtain",
+    "desk",
+    "door",
+    "dresser",
+    "flower_pot",
+    "glass_box",
+    "guitar",
+    "keyboard",
+    "lamp",
+    "laptop",
+    "mantel",
+    "monitor",
+    "night_stand",
+    "person",
+    "piano",
+    "plant",
+    "radio",
+    "range_hood",
+    "sink",
+    "sofa",
+    "stairs",
+    "stool",
+    "table",
+    "tent",
+    "toilet",
+    "tv_stand",
+    "vase",
+    "wardrobe",
+    "xbox"
+  ],
+  "splits": {
+    "train": {
+      "samples": 9840,
+      "shards": [
+        {
+          "file": "ply_data_train0.h5",
+          "points_shape": [
+            2048,
+            2048,
+            3
+          ],
+          "labels_shape": [
+            2048,
+            1
+          ],
+          "keys": [
+            "data",
+            "faceId",
+            "label",
+            "normal"
+          ]
+        },
+        {
+          "file": "ply_data_train1.h5",
+          "points_shape": [
+            2048,
+            2048,
+            3
+          ],
+          "labels_shape": [
+            2048,
+            1
+          ],
+          "keys": [
+            "data",
+            "faceId",
+            "label",
+            "normal"
+          ]
+        },
+        {
+          "file": "ply_data_train2.h5",
+          "points_shape": [
+            2048,
+            2048,
+            3
+          ],
+          "labels_shape": [
+            2048,
+            1
+          ],
+          "keys": [
+            "data",
+            "faceId",
+            "label",
+            "normal"
+          ]
+        },
+        {
+          "file": "ply_data_train3.h5",
+          "points_shape": [
+            2048,
+            2048,
+            3
+          ],
+          "labels_shape": [
+            2048,
+            1
+          ],
+          "keys": [
+            "data",
+            "faceId",
+            "label",
+            "normal"
+          ]
+        },
+        {
+          "file": "ply_data_train4.h5",
+          "points_shape": [
+            1648,
+            2048,
+            3
+          ],
+          "labels_shape": [
+            1648,
+            1
+          ],
+          "keys": [
+            "data",
+            "faceId",
+            "label",
+            "normal"
+          ]
+        }
+      ],
+      "class_counts": {
+        "airplane": 625,
+        "bathtub": 106,
+        "bed": 515,
+        "bench": 173,
+        "bookshelf": 572,
+        "bottle": 335,
+        "bowl": 64,
+        "car": 197,
+        "chair": 889,
+        "cone": 167,
+        "cup": 79,
+        "curtain": 137,
+        "desk": 200,
+        "door": 109,
+        "dresser": 200,
+        "flower_pot": 149,
+        "glass_box": 171,
+        "guitar": 155,
+        "keyboard": 145,
+        "lamp": 124,
+        "laptop": 149,
+        "mantel": 284,
+        "monitor": 465,
+        "night_stand": 200,
+        "person": 88,
+        "piano": 231,
+        "plant": 239,
+        "radio": 104,
+        "range_hood": 115,
+        "sink": 128,
+        "sofa": 680,
+        "stairs": 124,
+        "stool": 90,
+        "table": 392,
+        "tent": 163,
+        "toilet": 344,
+        "tv_stand": 267,
+        "vase": 475,
+        "wardrobe": 87,
+        "xbox": 103
+      }
+    },
+    "test": {
+      "samples": 2468,
+      "shards": [
+        {
+          "file": "ply_data_test0.h5",
+          "points_shape": [
+            2048,
+            2048,
+            3
+          ],
+          "labels_shape": [
+            2048,
+            1
+          ],
+          "keys": [
+            "data",
+            "faceId",
+            "label",
+            "normal"
+          ]
+        },
+        {
+          "file": "ply_data_test1.h5",
+          "points_shape": [
+            420,
+            2048,
+            3
+          ],
+          "labels_shape": [
+            420,
+            1
+          ],
+          "keys": [
+            "data",
+            "faceId",
+            "label",
+            "normal"
+          ]
+        }
+      ],
+      "class_counts": {
+        "airplane": 100,
+        "bathtub": 50,
+        "bed": 100,
+        "bench": 20,
+        "bookshelf": 100,
+        "bottle": 100,
+        "bowl": 20,
+        "car": 100,
+        "chair": 100,
+        "cone": 20,
+        "cup": 20,
+        "curtain": 20,
+        "desk": 86,
+        "door": 20,
+        "dresser": 86,
+        "flower_pot": 20,
+        "glass_box": 100,
+        "guitar": 100,
+        "keyboard": 20,
+        "lamp": 20,
+        "laptop": 20,
+        "mantel": 100,
+        "monitor": 100,
+        "night_stand": 86,
+        "person": 20,
+        "piano": 100,
+        "plant": 100,
+        "radio": 20,
+        "range_hood": 100,
+        "sink": 20,
+        "sofa": 100,
+        "stairs": 20,
+        "stool": 20,
+        "table": 100,
+        "tent": 20,
+        "toilet": 100,
+        "tv_stand": 100,
+        "vase": 100,
+        "wardrobe": 20,
+        "xbox": 20
+      }
+    }
+  }
+}

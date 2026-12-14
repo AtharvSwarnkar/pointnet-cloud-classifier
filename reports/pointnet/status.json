@@ -1,0 +1,16 @@
+{
+  "status": "completed",
+  "test_accuracy": 0.8679092382495948,
+  "test_loss": 0.4496860921479508,
+  "mean_class_accuracy": 0.8267383720930234,
+  "macro_f1": 0.8218248667337891,
+  "majority_class_baseline": 0.04051863857374392,
+  "best_epoch": 75,
+  "epochs_completed": 80,
+  "best_validation_accuracy": 0.8958051420838972,
+  "test_samples": 2468,
+  "point_order_max_logit_difference": 0.0,
+  "batch1_forward_latency_ms": 3.8408999994862825,
+  "device": "cuda",
+  "training_seconds": 905.015253599995
+}

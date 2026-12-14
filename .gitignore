@@ -1,0 +1,16 @@
+.venv/
+data/
+__pycache__/
+*.py[cod]
+runs/
+POINT_CLOUDS/
+reviewed_repos/
+samples/
+APPROACH.md
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+*.log
+*.partial
+.pytest_cache/
