@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Classify a 3D point cloud with a trained PointNet model. Free browser demo with private, on-device inference and an interactive 3D viewer.">
+  <title>PointNet — 3D Object Classifier</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/onnxruntime-web@1.22.0/dist/ort.wasm.min.js"></script>
+  <script defer src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <div class="ambient" aria-hidden="true"></div>
+  <main>
+    <nav><a class="brand" href="./"><span class="brand-icon">◈</span> POINTNET <span class="muted">/ 3D VISION LAB</span></a>
+      <a class="repo" href="https://github.com/AtharvSwarnkar/pointnet-cloud-classifier" target="_blank" rel="noopener">View on GitHub ↗</a></nav>
+    <header><div class="eyebrow">FROM POINTS TO PREDICTIONS</div>
+      <h1>Every shape<br>has a <span>signature.</span></h1>
+      <p class="intro">Give PointNet a point cloud. Explore it in 3D and discover which of 40 object classes the model recognizes.</p>
+      <div class="badges"><span><i></i> Free · no account needed</span><span>Runs on your device</span><span>86.8% ModelNet40 test accuracy</span></div>
+    </header>
+    <section class="workspace" aria-label="Point-cloud classifier">
+      <div class="controls panel">
+        <div class="section-label"><span>01 / INPUT</span><span class="tag">SINGLE OBJECT</span></div>
+        <h2>Bring your point cloud.</h2>
+        <label class="dropzone" id="dropzone" for="file"><span class="upload-icon">↑</span><strong>Choose a file or drop it here</strong><span>PLY · XYZ · CSV · TXT · NPY · ASCII PCD</span><small>Up to 20 MB / 500,000 points</small></label>
+        <input id="file" type="file" accept=".ply,.xyz,.csv,.txt,.npy,.pcd" hidden>
+        <p id="file-name" class="filename">No point cloud selected</p>
+        <div class="divider"><span>or explore an example</span></div>
+        <button id="demo" class="secondary">◈ &nbsp; Try a generated chair</button>
+        <p class="hint">A procedurally generated shape; no dataset download needed.</p>
+        <label class="field-label" for="up-axis">Upright axis <span>ModelNet uses Y up</span></label>
+        <select id="up-axis"><option value="Y">Y axis (default)</option><option value="Z">Z axis</option><option value="X">X axis</option></select>
+        <button id="predict" class="primary" disabled>Classify object <span>↗</span></button>
+        <div id="status" class="status" role="status" aria-live="polite">Select a cloud to begin. The model downloads on first prediction.</div>
+        <p class="privacy">⌁ Your cloud stays in this browser. No files are uploaded or saved by this demo.</p>
+      </div>
+      <div class="view panel">
+        <div class="section-label"><span>02 / EXPLORE</span><span id="point-count" class="tag">NO CLOUD YET</span></div>
+        <div id="plot"><div class="empty"><div class="point-orb">◌</div><h3>A new perspective starts here.</h3><p>Upload an object or try the chair example.</p></div></div>
+        <div class="view-footer"><span>Drag to rotate · Scroll to zoom</span><span id="timing">1,024 model input points</span></div>
+      </div>
+    </section>
+    <section id="result" class="result panel" hidden aria-live="polite">
+      <div><div class="section-label">03 / PREDICTION</div><h2 id="prediction">—</h2><p id="result-detail"></p></div>
+      <div id="scores" class="scores"></div>
+      <button id="download" class="secondary">Download result ↓</button>
+    </section>
+    <section class="how"><div><div class="eyebrow">THREE SIMPLE STEPS</div><h2>A little geometry.<br>A new way to see.</h2></div>
+      <ol><li><span>01</span><div><h3>Choose one object</h3><p>Use a cropped point cloud, or try the generated example.</p></div></li>
+          <li><span>02</span><div><h3>Check its orientation</h3><p>Rotate the preview. Select your cloud’s upright axis if needed.</p></div></li>
+          <li><span>03</span><div><h3>Classify and explore</h3><p>Read the predicted class and top scores, then download your result.</p></div></li></ol>
+    </section>
+    <details><summary>What can it recognize?</summary><p id="classes">40 general object categories, including chairs, cars, bottles, tables, airplanes and laptops.</p></details>
+    <details><summary>Formats, accuracy, and limitations</summary><p>PLY supports ASCII and binary. PCD must use ASCII. XYZ/TXT and CSV should contain numeric XYZ rows without headers. NPY supports numeric N×3 arrays. At least 16 finite points are required. For NPZ or larger clouds, use the local Python app.</p><p>The trained model achieved 86.79% accuracy on 2,468 held-out ModelNet40 objects. Per-class performance varies; flower-pot recall was only 5%. Browser sampling can differ for clouds other than 2,048 points. Model scores are not calibrated certainty. This is single-object classification, and the model has not been trained on railway bogies or full scenes.</p><p>The first prediction downloads the model and inference runtime; performance depends on your device. Model files and third-party libraries are downloaded from GitHub Pages and public CDNs. The point cloud itself is processed only in your browser.</p></details>
+    <footer><span>Built with PointNet · ONNX Runtime Web · Plotly</span><a href="https://github.com/AtharvSwarnkar/pointnet-cloud-classifier#readme">Documentation &amp; measured results ↗</a></footer>
+  </main>
+</body></html>

@@ -6,3 +6,4 @@
 *.pt binary
 *.npy binary
 *.npz binary
+*.onnx binary

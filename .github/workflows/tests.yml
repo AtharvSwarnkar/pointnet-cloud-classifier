@@ -20,3 +20,10 @@ jobs:
           python -m pip install -r requirements.txt
       - name: Test the point-cloud pipeline
         run: python -m unittest test_pipeline.py -v
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Test browser parsing and preprocessing
+        run: |
+          node --check docs/app.js
+          node test_web.cjs

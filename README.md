@@ -4,6 +4,40 @@ A trained PointNet proof of concept for classifying a single 3D object from its 
 
 **Measured test accuracy: 86.79% on 2,468 ModelNet40 objects across 40 classes.** Training completed for 80 epochs; validation selected the epoch-75 checkpoint. See [MODEL_RESULTS.md](MODEL_RESULTS.md) for per-class performance and limitations.
 
+## Use the free website
+
+**[Open the public PointNet demo](https://atharvswarnkar.github.io/pointnet-cloud-classifier/)**
+
+1. Open the link in a recent desktop or mobile browser. No account or Python installation is required.
+2. Click **Try a generated chair**, or choose/drop your own single-object point cloud.
+3. Set the upright axis if necessary, then click **Classify object**.
+4. Rotate or zoom the 3D preview, read the predicted class and top scores, and optionally download the result as JSON.
+
+The model and inference runtime download on the first prediction. All point-cloud processing happens on the visitor's device; the website does not upload or save the cloud. It is hosted on GitHub Pages using the free public-repository hosting feature, with no paid compute or custom domain. Standard GitHub Pages service limits apply: https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages.
+
+The browser version accepts ASCII/binary PLY, ASCII PCD, XYZ/TXT, CSV, and numeric NPY files up to **20 MB / 500,000 points**. Use the Python interface below for NPZ and larger files. It uses the same trained weights exported to ONNX. The 2,048-point sampling indices match the Python predictor; other cloud sizes use a deterministic browser sampler and may give slightly different predictions. The reported 86.79% is the measured Python benchmark, not a new browser benchmark.
+
+The included chair example is generated procedurally in JavaScript. No ModelNet point clouds are included in the website.
+
+## Maintain the website
+
+The static website lives in `docs/`. GitHub Pages publishes from the `main` branch's `/docs` directory. Push HTML/CSS/JavaScript changes to `main` to update it. The site runs independently of a local computer or Streamlit server. ONNX Runtime Web and Plotly are loaded from version-pinned public CDNs; fonts are loaded from Google Fonts.
+
+To preview locally:
+
+```powershell
+& '.\.venv\Scripts\python.exe' -m http.server 8502 --directory docs
+```
+
+Open http://127.0.0.1:8502. To rebuild the browser model after deliberately updating the bundled PyTorch checkpoint:
+
+```powershell
+& '.\.venv\Scripts\python.exe' -m pip install -r requirements-export.txt
+& '.\.venv\Scripts\python.exe' export_web_model.py
+```
+
+The exporter validates ONNX and compares its logits against PyTorch. It writes `docs/assets/pointnet.onnx` and `model.json`. Commit both files together. If you retrain a model, update its measured metrics and bundled checkpoint before publishing a new export.
+
 ## Run the trained interface
 
 Python 3.11 is required. The trained model is included at `models/pointnet_modelnet40.pt`; the dataset is not needed to classify your own uploaded cloud.
